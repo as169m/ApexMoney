@@ -1,0 +1,12 @@
+{
+  "name": "apexmoney/backend",
+  "description": "ApexMoney PHP 8.2 / MySQL 8 REST API for Personal Finance, Digital Khata & GST Business Accounting",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-mysqli": "*",
+    "ext-json": "*",
+    "tecnickcom/tcpdf": "^6.7",
+    "phpoffice/phpspreadsheet": "^2.1"
+  }
+}

@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">ApexMoney</string>
+    <string name="app_tagline">पैसे का प्रबंधन। व्यापार की वृद्धि।</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_bills">बिल</string>
+    <string name="nav_add">जोड़ें</string>
+    <string name="nav_forecast">पूर्वानुमान</string>
+    <string name="nav_more">अधिक</string>
+    <string name="nav_parties">पार्टी</string>
+    <string name="nav_billing">बिलिंग</string>
+    <string name="workspace_personal">व्यक्तिगत</string>
+    <string name="workspace_business">व्यापार</string>
+    <string name="action_you_gave">आपने दिए</string>
+    <string name="action_you_got">आपको मिले</string>
+    <string name="action_add_income">आय जोड़ें</string>
+    <string name="action_add_expense">खर्च जोड़ें</string>
+    <string name="action_add_bill">बिल जोड़ें</string>
+    <string name="action_transfer">ट्रांसफर</string>
+    <string name="action_create_invoice">नया बिल</string>
+    <string name="label_available_balance">उपलब्ध शेष</string>
+    <string name="label_projected_closing">अनुमानित समापन शेष</string>
+    <string name="label_estimate_disclaimer">पूर्वानुमान दर्ज डेटा पर आधारित अनुमान हैं</string>
+</resources>

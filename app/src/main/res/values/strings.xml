@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">ApexMoney</string>
+    <string name="app_tagline">Manage Money. Grow Business.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_bills">Bills</string>
+    <string name="nav_add">Add</string>
+    <string name="nav_forecast">Forecast</string>
+    <string name="nav_more">More</string>
+    <string name="nav_parties">Parties</string>
+    <string name="nav_billing">Billing</string>
+    <string name="workspace_personal">Personal</string>
+    <string name="workspace_business">Business</string>
+    <string name="action_you_gave">You Gave</string>
+    <string name="action_you_got">You Got</string>
+    <string name="action_add_income">Add Income</string>
+    <string name="action_add_expense">Add Expense</string>
+    <string name="action_add_bill">Add Bill</string>
+    <string name="action_transfer">Transfer</string>
+    <string name="action_create_invoice">New Invoice</string>
+    <string name="label_available_balance">Available Balance</string>
+    <string name="label_projected_closing">Projected Closing</string>
+    <string name="label_estimate_disclaimer">Forecasts are estimates based on recorded data</string>
+</resources>

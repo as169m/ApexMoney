@@ -1,0 +1,2964 @@
+# Build ApexMoney – Personal Finance, Digital Ledger & Business Management Android Application
+
+## 1. Project objective
+
+Act as a senior Android architect, Kotlin developer, PHP backend developer, MySQL database architect, financial systems specialist, security engineer and professional UI/UX designer.
+
+Build a complete, production-ready native Android application called **ApexMoney – Finance & Business Manager**.
+
+The application should combine the capabilities of:
+
+- Personal finance management.
+- Recurring bill management.
+- Income and expense tracking.
+- Future financial forecasting.
+- EMI and loan management.
+- Budget planning.
+- Savings management.
+- Digital Khata and customer ledger.
+- Supplier ledger.
+- Credit and debit tracking.
+- GST and non-GST invoicing.
+- Inventory management.
+- Small business accounting.
+- Payment collection and reminders.
+- Financial reporting.
+
+The application should provide functionality comparable to popular personal finance trackers, bill reminder applications, Khatabook, OkCredit and small business billing applications, while maintaining its own original identity and design.
+
+Build a real working application, not merely a UI prototype.
+
+Prioritize:
+
+- Accurate financial calculations.
+- Offline-first architecture.
+- Professional user experience.
+- Fast data entry.
+- Financial forecasting.
+- Data privacy.
+- Secure synchronization.
+- Low operating costs.
+- Indian financial and small business requirements.
+- Google Play Store readiness.
+
+---
+
+## 2. Technology stack
+
+### Native Android application
+
+- Kotlin.
+- Jetpack Compose.
+- Material Design 3.
+- Android Studio.
+- Gradle Kotlin DSL.
+- Version Catalog.
+- MVVM and Clean Architecture.
+- Hilt dependency injection.
+- Kotlin Coroutines.
+- StateFlow and SharedFlow.
+- Navigation Compose.
+- Room Database.
+- Android DataStore.
+- Retrofit and OkHttp.
+- Kotlin Serialization.
+- WorkManager.
+- Android Keystore.
+- AndroidX Biometric.
+- CameraX.
+- ML Kit Barcode Scanner.
+- ML Kit OCR for receipt scanning.
+- Vico or another compatible Compose charting library.
+- Coil for image loading.
+
+Use minimum Android SDK 26 as a suggested baseline and target the latest stable SDK supported by the development environment.
+
+### Backend
+
+- PHP 8.2 or newer supported version.
+- Procedural PHP with reusable service and middleware functions.
+- MySQL 8 or compatible supported database.
+- MySQLi prepared statements.
+- RESTful JSON APIs.
+- JWT access and refresh token authentication.
+- Composer for required dependencies.
+- TCPDF or another commercially compatible PDF generation library.
+- PhpSpreadsheet for Excel exports.
+- Firebase Cloud Messaging for optional remote notifications.
+- Cron jobs for scheduled backend operations.
+- HTTPS communication.
+
+The backend must support deployment on affordable shared hosting and VPS environments.
+
+Avoid requiring expensive cloud infrastructure, paid financial APIs or mandatory subscription services.
+
+---
+
+## 3. Application workspaces
+
+Create two independent financial workspaces.
+
+### Personal finance workspace
+
+Manage:
+
+- Personal income.
+- Monthly bills.
+- Household expenses.
+- Recurring payments.
+- EMI and loans.
+- Credit cards.
+- Subscriptions.
+- Insurance premiums.
+- Savings.
+- Financial goals.
+- Budgets.
+- Future financial forecasts.
+
+### Business management workspace
+
+Manage:
+
+- Multiple businesses.
+- Customers.
+- Suppliers.
+- Customer credit.
+- Supplier payments.
+- Sales invoices.
+- Purchase invoices.
+- Inventory.
+- Business income.
+- Business expenses.
+- Cash flow.
+- Profit and loss.
+- Outstanding payments.
+- Staff access.
+
+Allow users to:
+
+- Create multiple personal or household profiles.
+- Create multiple business profiles.
+- Switch between profiles.
+- Maintain separate accounts and reports.
+- View an optional consolidated financial summary.
+- Transfer money between personal and business accounts with proper accounting entries.
+
+Never mix workspace data automatically.
+
+---
+
+## 4. Authentication and onboarding
+
+Provide two usage modes.
+
+### Offline mode
+
+- No mandatory registration.
+- Create local personal or business profiles.
+- Store data securely on the device.
+- Enable cloud synchronization later.
+
+### Online mode
+
+- Email and password registration.
+- Email OTP verification.
+- Login.
+- Forgot password.
+- Password reset.
+- Access and refresh token authentication.
+- Device management.
+- Logout from selected devices.
+- Optional biometric login.
+
+### First-time onboarding
+
+Ask the user to configure:
+
+- Personal finance, business management or both.
+- Profile name.
+- Default currency.
+- Monthly income, if applicable.
+- Salary credit date.
+- Opening account balances.
+- Financial month preferences.
+- Reminder preferences.
+- Default language.
+- PIN or biometric protection.
+
+Allow skipping non-essential setup steps.
+
+Default currency: INR.
+
+Default timezone: Asia/Kolkata.
+
+Support additional currencies and timezones.
+
+---
+
+# PART A – PERSONAL FINANCE MANAGEMENT
+
+## 5. Personal finance dashboard
+
+Create a modern financial dashboard displaying:
+
+- Current available balance.
+- Total monthly income.
+- Total monthly expenses.
+- Total paid bills.
+- Total pending bills.
+- Total overdue bills.
+- Upcoming bills.
+- Expected month-end balance.
+- Projected monthly savings.
+- Actual monthly surplus.
+- Budget utilization.
+- Total outstanding loans.
+- Credit card outstanding balance.
+- Emergency fund balance.
+- Savings goal progress.
+
+Include a month selector with previous and next month navigation.
+
+Allow users to select past, current and future months.
+
+Provide quick actions:
+
+- Add income.
+- Add expense.
+- Add bill.
+- Pay bill.
+- Add recurring bill.
+- Transfer money.
+- Add savings.
+- Add loan.
+- View forecast.
+
+Include interactive charts:
+
+- Income versus expenses.
+- Expense category breakdown.
+- Monthly savings trend.
+- Upcoming bill distribution.
+- Cash flow forecast.
+- Debt reduction progress.
+
+All dashboard values must come from actual stored financial records.
+
+---
+
+## 6. Biller management
+
+Create a dedicated biller management module.
+
+Allow users to add, edit, archive and manage billers.
+
+Biller examples:
+
+- Electricity.
+- Water.
+- Gas.
+- Internet.
+- Mobile recharge.
+- Broadband.
+- House rent.
+- Society maintenance.
+- Home loan.
+- Personal loan.
+- Vehicle loan.
+- Credit card.
+- Insurance.
+- School fees.
+- SIP contributions.
+- OTT subscriptions.
+- Software subscriptions.
+- Property tax.
+- Medical expenses.
+- Other recurring expenses.
+
+### Biller fields
+
+- Biller ID.
+- Biller name.
+- Biller category.
+- Biller logo or icon.
+- Consumer number.
+- Account number.
+- Reference number.
+- Contact number.
+- Website.
+- Payment URL.
+- Default payment account.
+- Default payment method.
+- Default bill amount.
+- Fixed or variable amount.
+- Recurrence frequency.
+- Billing date.
+- Due date rule.
+- Grace period.
+- Start date.
+- End date.
+- Reminder preferences.
+- Auto-debit indicator.
+- Priority.
+- Notes.
+- Active or inactive status.
+
+Support attachments such as bill images, PDFs and payment receipts.
+
+Provide biller-wise payment history.
+
+---
+
+## 7. Advanced recurring bill engine
+
+Build a reliable recurring bill scheduling engine.
+
+Support recurrence frequencies:
+
+- Daily.
+- Weekly.
+- Every two weeks.
+- Monthly.
+- Every two months.
+- Quarterly.
+- Half-yearly.
+- Yearly.
+- Custom number of days.
+- Custom number of weeks.
+- Custom number of months.
+- Specific days of the month.
+- Last day of the month.
+- First or last weekday of the month.
+
+Examples:
+
+- Rent of ₹15,000 on the 5th of every month.
+- Electricity bill on the 15th of every month.
+- Insurance premium of ₹25,000 every December.
+- Home loan EMI on the 7th for 120 installments.
+- Internet bill every three months.
+
+### Recurrence management
+
+Allow users to:
+
+- Pause recurring bills.
+- Resume recurring bills.
+- Skip a particular occurrence.
+- Change the amount for one occurrence.
+- Change the due date for one occurrence.
+- Modify this and future occurrences.
+- Modify the entire recurring schedule.
+- Set an end date.
+- Set a maximum number of occurrences.
+- Record an amount increase effective from a future date.
+- Cancel a recurring bill without deleting historical records.
+
+### Variable recurring bills
+
+For variable expenses such as electricity and credit cards, support:
+
+- Estimated amount.
+- Previous bill amount.
+- Average of recent bills.
+- User-defined forecast amount.
+- Actual amount once the bill is received.
+
+Clearly distinguish estimated amounts from confirmed amounts.
+
+### Recurrence engine requirements
+
+- Generate future occurrences without creating duplicates.
+- Use unique recurrence occurrence identifiers.
+- Handle leap years.
+- Handle February correctly.
+- Handle months with fewer than 31 days.
+- Support configurable weekend and holiday adjustment rules.
+- Preserve paid historical occurrences.
+- Prevent duplicate generation during synchronization.
+- Handle changes to recurring schedules consistently.
+- Support at least 24 to 60 months of future forecasting.
+
+Use virtual future occurrences or efficient materialization instead of unnecessarily inserting unlimited future database records.
+
+---
+
+## 8. One-time and irregular bills
+
+Allow users to create bills for any selected future or historical date.
+
+Examples:
+
+- Medical expenses.
+- Vehicle repairs.
+- Vacation expenses.
+- Festival shopping.
+- Annual school fees.
+- Laptop purchase.
+- Family function.
+- Home renovation.
+- Property tax.
+- Emergency expenses.
+
+Fields:
+
+- Bill name.
+- Category.
+- Amount.
+- Expected date.
+- Due date.
+- Priority.
+- Payment account.
+- Payment method.
+- Notes.
+- Attachment.
+- Reminder date.
+- Estimated or confirmed amount.
+- Payment status.
+
+One-time bills must automatically appear in:
+
+- Monthly expense forecasts.
+- Weekly forecasts.
+- Daily cash flow.
+- Upcoming bill reminders.
+- Budget calculations.
+- Expected month-end savings.
+
+Support editing, rescheduling, cancellation and partial payments.
+
+---
+
+## 9. Bill payment tracking
+
+Provide bill statuses:
+
+- Upcoming.
+- Pending.
+- Partially paid.
+- Paid.
+- Overdue.
+- Skipped.
+- Cancelled.
+
+Allow users to:
+
+- Mark bills as paid.
+- Record partial payments.
+- Record multiple payments.
+- Select payment account.
+- Select payment date.
+- Add transaction reference.
+- Attach payment receipt.
+- Record late payment charges.
+- Record discounts or adjustments.
+- Reverse incorrect payments.
+
+Support payment methods:
+
+- Cash.
+- UPI.
+- Bank transfer.
+- Debit card.
+- Credit card.
+- Cheque.
+- Auto-debit.
+- Other.
+
+When a bill is paid, update the linked account and financial transaction records atomically.
+
+Do not double-count a bill as both a scheduled expense and a paid expense.
+
+---
+
+## 10. Income management
+
+Allow users to record multiple income sources.
+
+Income categories:
+
+- Salary.
+- Freelancing.
+- Business income.
+- Rental income.
+- Commission.
+- Bonus.
+- Incentive.
+- Interest.
+- Dividend.
+- Pension.
+- Reimbursement.
+- Other income.
+
+Support:
+
+- Recurring income.
+- One-time income.
+- Expected income.
+- Confirmed income.
+- Received income.
+- Partially received income.
+- Delayed income.
+- Variable income.
+- Multiple income sources.
+
+Income fields:
+
+- Income source.
+- Expected amount.
+- Actual amount.
+- Expected date.
+- Received date.
+- Recurrence.
+- Destination account.
+- Category.
+- Notes.
+- Attachment.
+
+Examples:
+
+- Salary on the 1st of every month.
+- Freelance project payment expected on the 15th.
+- Rental income every month.
+- Annual performance bonus.
+
+Allow future income changes with effective dates.
+
+Expected income must be included in forecasts but must not increase actual account balances until received.
+
+---
+
+## 11. Daily expense tracking
+
+Create a fast expense entry interface.
+
+Fields:
+
+- Expense title.
+- Amount.
+- Category.
+- Subcategory.
+- Transaction date.
+- Account.
+- Payment method.
+- Merchant.
+- Notes.
+- Tags.
+- Receipt attachment.
+
+Features:
+
+- Quick expense entry.
+- Frequently used expenses.
+- Duplicate previous expense.
+- Split expense across categories.
+- Recurring expense.
+- Expense templates.
+- Receipt scanning.
+- OCR-assisted amount extraction.
+- Expense search.
+- Bulk editing.
+- Expense refund tracking.
+
+Default expense categories:
+
+- Food.
+- Groceries.
+- Transport.
+- Fuel.
+- Housing.
+- Utilities.
+- Shopping.
+- Healthcare.
+- Education.
+- Entertainment.
+- Insurance.
+- Travel.
+- Subscriptions.
+- Family.
+- Miscellaneous.
+
+Allow custom categories, icons, colors and subcategories.
+
+---
+
+## 12. Advanced financial forecasting engine
+
+This is a core application feature.
+
+Build a financial forecasting engine capable of calculating future income, expenses, savings and account balances for any selected date range.
+
+Support forecasts for:
+
+- Selected date.
+- Selected week.
+- Selected month.
+- Next 30 days.
+- Next 90 days.
+- Next 6 months.
+- Next 12 months.
+- Next 24 months.
+- Next 60 months.
+- Custom date range.
+
+### Forecast inputs
+
+Include:
+
+- Current actual account balances.
+- Expected recurring income.
+- Expected one-time income.
+- Recurring bills.
+- One-time bills.
+- Unpaid overdue bills.
+- EMI installments.
+- Credit card repayments.
+- Insurance premiums.
+- Subscription payments.
+- Planned expenses.
+- Savings contributions.
+- Business transfers where applicable.
+- Estimated variable spending.
+
+### Forecast calculations
+
+Calculate:
+
+Projected closing balance = Opening balance + Expected inflows - Expected outflows.
+
+Projected monthly surplus = Projected income - Projected expenses.
+
+Actual monthly surplus = Actual income - Actual expenses.
+
+Available-to-spend balance = Projected available funds - Reserved commitments - Planned savings allocations.
+
+Avoid counting savings transfers as expenses in consolidated net worth calculations.
+
+### Forecast rollover
+
+Carry the projected closing balance of one month into the opening balance of the next month.
+
+Recalculate future balances whenever:
+
+- A bill is added.
+- A bill is paid.
+- An income entry is received.
+- A recurring schedule changes.
+- A one-time expense is added.
+- An EMI is completed.
+- A loan is closed.
+- A transaction is reversed.
+- A savings contribution changes.
+
+Ensure historical actual balances are not modified by changes to future estimates.
+
+### Forecast modes
+
+Provide three forecast modes:
+
+1. Conservative: Include committed expenses and only high-confidence expected income.
+2. Expected: Include normal recurring income, planned expenses and estimated variable spending.
+3. Optimistic: Include optional expected income and user-defined favorable assumptions.
+
+Clearly label all projections as estimates.
+
+---
+
+## 13. Monthly financial planner
+
+Create a dedicated monthly planner screen.
+
+Include:
+
+- Month and year selector.
+- Opening balance.
+- Expected income.
+- Received income.
+- Expected expenses.
+- Actual expenses.
+- Pending bills.
+- Overdue bills.
+- Planned savings.
+- Projected closing balance.
+- Actual surplus.
+- Financial shortfall warning.
+
+Provide tabs:
+
+- Overview.
+- Date-wise.
+- Week-wise.
+- Category-wise.
+- Biller-wise.
+- Income.
+- Expenses.
+- Pending payments.
+- Savings.
+
+### Date-wise view
+
+Display a chronological timeline containing:
+
+- Date.
+- Transaction or bill name.
+- Expected income.
+- Expected expense.
+- Actual amount.
+- Payment status.
+- Running projected balance.
+
+### Week-wise view
+
+Group the selected month into calendar weeks.
+
+Display:
+
+- Weekly opening balance.
+- Expected income.
+- Expected expenses.
+- Pending payments.
+- Weekly savings.
+- Weekly closing balance.
+
+### Calendar view
+
+Show financial events directly on a calendar.
+
+Use visual indicators for:
+
+- Income.
+- Upcoming bills.
+- Paid bills.
+- Overdue bills.
+- EMI payments.
+- Savings contributions.
+- Credit card due dates.
+
+Allow selecting any date to view its financial events.
+
+### Future monthly overview
+
+Provide a 12-month or 24-month comparison table containing:
+
+- Month.
+- Opening balance.
+- Income.
+- Recurring bills.
+- One-time bills.
+- EMI.
+- Other expenses.
+- Savings.
+- Closing balance.
+
+Highlight months where projected expenses exceed available funds.
+
+---
+
+## 14. What-if financial simulator
+
+Create an interactive financial simulation module.
+
+Allow users to temporarily simulate:
+
+- Salary increase.
+- Salary reduction.
+- Additional freelance income.
+- New EMI.
+- New loan.
+- New subscription.
+- Increased rent.
+- Annual insurance premium.
+- Large one-time purchase.
+- Early loan repayment.
+- Reduced monthly expenses.
+- Increased savings contributions.
+
+Show:
+
+- Current forecast.
+- Simulated forecast.
+- Difference in monthly savings.
+- Difference in future balance.
+- Months with financial shortfall.
+- Effect on savings goals.
+- Effect on debt repayment.
+
+Simulation changes must not modify actual financial records unless the user explicitly applies them.
+
+Allow saving multiple named scenarios.
+
+---
+
+## 15. Budget management
+
+Allow users to create:
+
+- Monthly budgets.
+- Weekly budgets.
+- Annual budgets.
+- Category budgets.
+- Custom date range budgets.
+
+Budget features:
+
+- Budget amount.
+- Actual spending.
+- Remaining budget.
+- Expected spending.
+- Percentage utilization.
+- Budget rollover.
+- Overspending warnings.
+- Category comparison.
+- Budget history.
+
+Notify users at configurable thresholds such as:
+
+- 50%.
+- 75%.
+- 90%.
+- 100%.
+
+Provide a safe-to-spend estimate based on upcoming obligations and available funds.
+
+---
+
+## 16. Savings and financial goals
+
+Allow users to create savings goals.
+
+Examples:
+
+- Emergency fund.
+- New laptop.
+- Car purchase.
+- Home down payment.
+- Vacation.
+- Education.
+- Business investment.
+- Debt repayment.
+
+Fields:
+
+- Goal name.
+- Target amount.
+- Current saved amount.
+- Target date.
+- Monthly contribution.
+- Priority.
+- Linked account.
+- Notes.
+
+Calculate:
+
+- Remaining amount.
+- Percentage completed.
+- Required monthly contribution.
+- Estimated completion date.
+- Contribution history.
+- Difference between planned and actual contributions.
+
+Allow recurring savings contributions.
+
+Treat savings transfers between owned accounts as transfers, not ordinary expenses.
+
+Support emergency fund coverage calculations based on essential monthly expenses.
+
+---
+
+## 17. Bank accounts and wallets
+
+Allow users to manually create financial accounts.
+
+Account types:
+
+- Cash.
+- Savings account.
+- Current account.
+- Credit card.
+- Digital wallet.
+- UPI-linked bank account.
+- Fixed deposit.
+- Investment account.
+- Loan account.
+- Other.
+
+Fields:
+
+- Account name.
+- Bank name.
+- Account type.
+- Opening balance.
+- Currency.
+- Masked account reference.
+- Credit limit where applicable.
+- Color.
+- Icon.
+- Include in net worth.
+- Active status.
+
+Features:
+
+- Account-wise transaction history.
+- Transfers between accounts.
+- Account reconciliation.
+- Opening balance adjustment.
+- Account statement export.
+- Account archive.
+
+Use double-entry accounting principles for transfers.
+
+Do not treat transfers between owned accounts as new income or expenses.
+
+Do not request online banking passwords, UPI PINs or card security codes.
+
+---
+
+## 18. EMI and loan management
+
+Support:
+
+- Home loan.
+- Personal loan.
+- Vehicle loan.
+- Education loan.
+- Business loan.
+- Credit card EMI.
+- Interest-free borrowing.
+- Informal loans.
+
+Loan fields:
+
+- Lender.
+- Principal amount.
+- Outstanding principal.
+- Annual interest rate.
+- Loan start date.
+- Loan tenure.
+- EMI amount.
+- EMI due date.
+- Processing fees.
+- Interest calculation method.
+- Fixed or floating interest rate.
+- Linked account.
+
+Features:
+
+- EMI calculator.
+- Amortization schedule.
+- Principal and interest breakdown.
+- Outstanding balance.
+- Total interest.
+- Remaining installments.
+- Loan completion date.
+- Prepayment recording.
+- Part-payment simulation.
+- Interest rate change handling.
+- Foreclosure calculation.
+- Loan closure.
+
+Automatically include upcoming EMI payments in monthly forecasts.
+
+Clearly distinguish estimated amortization schedules from actual lender statements.
+
+---
+
+## 19. Credit card management
+
+Allow users to manage multiple credit cards.
+
+Fields:
+
+- Card name.
+- Bank name.
+- Last four digits.
+- Credit limit.
+- Billing cycle.
+- Statement generation date.
+- Payment due date.
+- Current outstanding.
+- Minimum amount due.
+- Total amount due.
+
+Features:
+
+- Credit card purchase tracking.
+- Statement generation.
+- Statement reconciliation.
+- Payment tracking.
+- Partial payments.
+- Credit utilization.
+- Due date reminders.
+- EMI purchases.
+- Interest and late fee recording.
+- Refund tracking.
+
+Credit card purchases should be recorded as expenses when incurred.
+
+Credit card repayments should reduce the liability and bank balance without recording the original expense again.
+
+Provide separate cash flow and expense views to avoid misleading totals.
+
+---
+
+## 20. Subscription management
+
+Track recurring subscriptions.
+
+Examples:
+
+- Netflix.
+- Amazon Prime.
+- YouTube Premium.
+- Software subscriptions.
+- Domain renewals.
+- Web hosting.
+- Cloud services.
+- Gym memberships.
+
+Show:
+
+- Monthly equivalent cost.
+- Annual cost.
+- Next renewal date.
+- Upcoming renewals.
+- Active subscriptions.
+- Cancelled subscriptions.
+- Free trial expiration.
+- Price changes.
+
+Allow users to cancel future occurrences while preserving payment history.
+
+---
+
+## 21. Smart bill reminders
+
+Implement local notifications and optional server-based notifications.
+
+Reminder options:
+
+- On the due date.
+- One day before.
+- Three days before.
+- Seven days before.
+- Fifteen days before.
+- Custom date and time.
+- Daily overdue reminders.
+- Weekly pending bill summary.
+- Monthly financial summary.
+
+Notification actions:
+
+- Mark as paid.
+- Snooze.
+- Open bill.
+- Reschedule.
+- Dismiss.
+
+Support:
+
+- Reminder notification channels.
+- Quiet hours.
+- Reminder frequency.
+- Per-biller reminder settings.
+- Overdue escalation preferences.
+
+Use WorkManager for persistent background work.
+
+Use AlarmManager where precise user-requested reminders are appropriate and permitted by Android.
+
+Handle:
+
+- Device reboot.
+- Timezone changes.
+- App updates.
+- Notification permission denial.
+- Battery optimization restrictions.
+- Duplicate notifications.
+
+Do not claim exact notification delivery when Android restrictions prevent it.
+
+---
+
+# PART B – DIGITAL LEDGER AND BUSINESS MANAGEMENT
+
+## 22. Business profile management
+
+Allow users to create and manage multiple businesses.
+
+Business fields:
+
+- Business name.
+- Business logo.
+- Owner name.
+- Mobile number.
+- Email.
+- Website.
+- Business address.
+- GSTIN.
+- PAN.
+- State.
+- State code.
+- Business type.
+- Financial year.
+- Currency.
+- Bank details.
+- UPI ID.
+- Invoice prefix.
+- Invoice numbering configuration.
+- Terms and conditions.
+- Authorized signature.
+
+Each business must have independent:
+
+- Customers.
+- Suppliers.
+- Inventory.
+- Invoices.
+- Ledger.
+- Expenses.
+- Bank accounts.
+- Staff.
+- Reports.
+
+Support business switching from the dashboard and settings.
+
+---
+
+## 23. Business dashboard
+
+Display:
+
+- Today's sales.
+- Today's purchases.
+- Today's collections.
+- Today's expenses.
+- Monthly revenue.
+- Gross profit.
+- Estimated net profit.
+- Customer outstanding.
+- Supplier outstanding.
+- Total receivables.
+- Total payables.
+- Cash balance.
+- Bank balance.
+- Inventory value.
+- Low-stock items.
+- Overdue invoices.
+- Upcoming payments.
+
+Provide quick actions:
+
+- Add customer.
+- Add supplier.
+- You Gave.
+- You Got.
+- Create invoice.
+- Add purchase.
+- Add expense.
+- Add product.
+- Collect payment.
+- View reports.
+
+Include date-range filters and financial year selection.
+
+---
+
+## 24. Customer and supplier management
+
+Create a unified party management system.
+
+Party types:
+
+- Customer.
+- Supplier.
+- Both.
+
+Fields:
+
+- Party name.
+- Business name.
+- Contact person.
+- Mobile number.
+- WhatsApp number.
+- Email.
+- Billing address.
+- Shipping address.
+- GSTIN.
+- PAN.
+- Opening balance.
+- Opening balance type.
+- Credit limit.
+- Payment terms.
+- Default payment method.
+- Notes.
+- Profile image.
+- Active status.
+
+Features:
+
+- Search and filtering.
+- Party transaction history.
+- Outstanding balance.
+- Credit aging.
+- Invoice history.
+- Payment history.
+- Party statement.
+- Attachments.
+- Payment reminders.
+- Duplicate party detection.
+
+---
+
+## 25. Digital Khata and ledger
+
+Build a simple digital ledger interface suitable for shop owners.
+
+### Customer ledger
+
+Provide two prominent actions:
+
+- You Gave.
+- You Got.
+
+You Gave represents credit provided to the customer or an amount receivable.
+
+You Got represents payment received from the customer.
+
+### Supplier ledger
+
+Provide clear actions for:
+
+- Goods or services purchased on credit.
+- Payment made to supplier.
+- Purchase returns.
+- Supplier adjustments.
+
+Avoid ambiguous debit and credit terminology in the primary user interface.
+
+Provide accounting terminology in advanced views.
+
+### Ledger entry fields
+
+- Party.
+- Transaction type.
+- Amount.
+- Transaction date.
+- Due date.
+- Description.
+- Reference number.
+- Linked invoice.
+- Payment method.
+- Linked account.
+- Attachment.
+- Created by.
+- Created date.
+
+Features:
+
+- Running balance.
+- Partial payments.
+- Advance payments.
+- Payment allocation against invoices.
+- Opening balance.
+- Credit adjustments.
+- Refunds.
+- Discounts.
+- Bad debt write-off.
+- Transaction reversal.
+- Party statement generation.
+- Date-range filtering.
+
+Ensure invoices and payments automatically update the party ledger without duplicate entries.
+
+Allow independent informal ledger entries that are not linked to invoices.
+
+---
+
+## 26. Payment reminders and collections
+
+Allow users to remind customers about pending payments.
+
+Reminder channels:
+
+- WhatsApp.
+- SMS.
+- Email.
+- In-app reminders.
+
+Generate professional reminder messages in the selected language.
+
+Include:
+
+- Customer name.
+- Business name.
+- Outstanding amount.
+- Due date.
+- Invoice reference.
+- Payment instructions.
+- UPI payment link where configured.
+
+Provide:
+
+- Reminder templates.
+- Reminder history.
+- Manual reminders.
+- Scheduled reminders.
+- Bulk reminder selection.
+- Customer communication preferences.
+- Reminder frequency limits.
+
+For the initial release, use Android share intents and WhatsApp deep links for user-confirmed messages.
+
+For automated WhatsApp messages, use the official WhatsApp Business Platform with approved templates and customer consent.
+
+For automated SMS, use a compliant SMS provider or supported system messaging flow.
+
+Do not bypass WhatsApp restrictions or use unauthorized background messaging automation.
+
+---
+
+## 27. UPI payment collection
+
+Allow businesses to configure:
+
+- UPI ID.
+- Payee name.
+- Business payment reference.
+- Default payment note.
+
+Generate:
+
+- UPI payment links.
+- Static UPI QR codes.
+- Amount-specific UPI QR codes.
+- Invoice-specific payment QR codes.
+- Outstanding balance payment links.
+
+Allow users to share payment requests with customers.
+
+Display QR codes on invoices and payment reminders.
+
+Do not mark an invoice as paid merely because a UPI application was opened or a payment link was clicked.
+
+Require:
+
+- Manual payment confirmation, or
+- Verified payment provider webhook or transaction confirmation.
+
+Never request or store a customer's UPI PIN.
+
+---
+
+## 28. Sales invoicing
+
+Build a complete professional invoicing system.
+
+Support:
+
+- GST invoices.
+- Non-GST invoices.
+- Tax invoices.
+- Retail invoices.
+- Cash memos.
+- Quotations.
+- Estimates.
+- Proforma invoices.
+- Delivery challans.
+- Credit notes.
+- Debit notes.
+
+Invoice details:
+
+- Business profile.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Customer details.
+- Billing address.
+- Shipping address.
+- Place of supply.
+- GSTIN.
+- Purchase order reference.
+- Item details.
+- Quantity.
+- Unit.
+- Rate.
+- HSN or SAC.
+- Discount.
+- Tax rate.
+- Taxable amount.
+- CGST.
+- SGST.
+- IGST.
+- Cess where applicable.
+- Shipping charges.
+- Additional charges.
+- Round-off.
+- Total amount.
+- Amount paid.
+- Balance due.
+- Payment method.
+- Bank details.
+- UPI QR code.
+- Terms and conditions.
+- Signature.
+
+Support:
+
+- Item-level discounts.
+- Invoice-level discounts.
+- Percentage discounts.
+- Fixed amount discounts.
+- Tax-inclusive pricing.
+- Tax-exclusive pricing.
+- Multiple tax rates.
+- Intra-state and inter-state tax calculation.
+- Configurable rounding.
+- Amount in words.
+
+Provide at least 8 to 10 professional invoice templates.
+
+Templates should include:
+
+- Classic professional.
+- Minimal.
+- Corporate.
+- Modern blue.
+- Retail.
+- Compact.
+- Premium.
+- GST detailed.
+- Thermal receipt.
+- Service invoice.
+
+Support A4, A5, 58mm and 80mm receipt layouts where appropriate.
+
+Provide PDF preview, printing and sharing.
+
+GST rules and statutory requirements must be configurable and validated against applicable regulations before production release.
+
+---
+
+## 29. Invoice lifecycle
+
+Invoice statuses:
+
+- Draft.
+- Issued.
+- Partially paid.
+- Paid.
+- Overdue.
+- Cancelled.
+- Refunded.
+
+Features:
+
+- Create invoice.
+- Edit draft.
+- Duplicate invoice.
+- Convert quotation to invoice.
+- Convert proforma invoice.
+- Record payments.
+- Allocate advance payments.
+- Generate credit note.
+- Cancel invoice.
+- Print invoice.
+- Share invoice.
+- Download PDF.
+- View payment history.
+
+Do not silently delete or overwrite finalized financial records.
+
+Use cancellation, reversal or credit note workflows where appropriate.
+
+Maintain an audit trail of changes.
+
+Implement concurrency-safe invoice numbering per business and financial year.
+
+For offline invoice creation, use temporary identifiers and a documented final numbering strategy that prevents duplicates across devices.
+
+---
+
+## 30. Purchase management
+
+Allow users to record:
+
+- Purchase invoices.
+- Supplier bills.
+- Purchase orders.
+- Goods received.
+- Purchase returns.
+- Supplier payments.
+
+Fields:
+
+- Supplier.
+- Purchase reference.
+- Invoice date.
+- Due date.
+- Product.
+- Quantity.
+- Purchase rate.
+- Tax.
+- Discount.
+- Additional charges.
+- Total amount.
+- Paid amount.
+- Outstanding amount.
+- Payment account.
+- Attachments.
+
+Purchase entries must update inventory, supplier balances and financial records consistently.
+
+---
+
+## 31. Inventory and product management
+
+Create a complete inventory management module.
+
+Product fields:
+
+- Product ID.
+- SKU.
+- Barcode.
+- Product name.
+- Description.
+- Category.
+- Brand.
+- Unit.
+- Purchase price.
+- Selling price.
+- Wholesale price.
+- MRP.
+- HSN code.
+- GST rate.
+- Opening stock.
+- Current stock.
+- Minimum stock level.
+- Maximum stock level.
+- Reorder quantity.
+- Supplier.
+- Product images.
+- Active status.
+
+Support units:
+
+- Pieces.
+- Boxes.
+- Kilograms.
+- Grams.
+- Liters.
+- Meters.
+- Square feet.
+- Square meters.
+- Custom units.
+
+### Inventory operations
+
+- Stock in.
+- Stock out.
+- Sales.
+- Purchases.
+- Sales returns.
+- Purchase returns.
+- Damaged stock.
+- Expired stock.
+- Manual adjustments.
+- Stock transfers.
+- Stock reconciliation.
+
+### Additional features
+
+- Barcode scanning.
+- Barcode generation.
+- Low-stock alerts.
+- Out-of-stock alerts.
+- Batch tracking.
+- Expiry date tracking.
+- Product variants.
+- Multiple warehouse support.
+- Stock movement history.
+- Inventory valuation.
+- Fast-moving products.
+- Slow-moving products.
+- Dead stock reports.
+
+Use an immutable stock movement history.
+
+Do not rely exclusively on a manually updated stock quantity.
+
+Support weighted-average costing initially, with FIFO as an optional advanced method.
+
+Prevent negative stock by default, with a configurable business policy.
+
+---
+
+## 32. Business expense management
+
+Track business expenses such as:
+
+- Rent.
+- Salaries.
+- Electricity.
+- Transportation.
+- Marketing.
+- Office supplies.
+- Repairs.
+- Internet.
+- Software.
+- Professional fees.
+- Miscellaneous expenses.
+
+Support:
+
+- Recurring business expenses.
+- One-time expenses.
+- Pending expenses.
+- Paid expenses.
+- Expense receipts.
+- Expense categories.
+- Tax information.
+- Payment accounts.
+- Approval workflow.
+- Staff expense submission.
+
+Integrate business expenses with the business cash flow forecast.
+
+---
+
+## 33. Business financial forecasting
+
+Reuse the forecasting engine for business workspaces.
+
+Include:
+
+- Expected customer collections.
+- Pending invoice payments.
+- Supplier payment obligations.
+- Recurring business expenses.
+- Staff salaries.
+- Rent.
+- Loan installments.
+- Planned purchases.
+- Tax obligations entered by the user.
+- Expected business income.
+
+Show:
+
+- Daily cash flow.
+- Weekly cash flow.
+- Monthly cash flow.
+- Projected account balances.
+- Expected working capital.
+- Receivables.
+- Payables.
+- Cash shortfall warnings.
+
+Allow overdue customer invoices to be included using configurable collection probability and expected collection dates.
+
+Do not assume that all outstanding invoices will be collected on their original due dates.
+
+---
+
+## 34. Accounting and financial integrity
+
+Implement an internal double-entry accounting engine.
+
+Provide a configurable chart of accounts.
+
+Account classifications:
+
+- Assets.
+- Liabilities.
+- Equity.
+- Income.
+- Expenses.
+
+Maintain journal entries and journal entry lines.
+
+Every posted journal entry must have balanced debits and credits.
+
+Support:
+
+- Sales.
+- Purchases.
+- Cash receipts.
+- Bank receipts.
+- Cash payments.
+- Bank payments.
+- Account transfers.
+- Customer receivables.
+- Supplier payables.
+- Inventory adjustments.
+- Opening balances.
+- Credit notes.
+- Refunds.
+- Owner contributions.
+- Owner withdrawals.
+
+Use database transactions for operations affecting multiple records.
+
+Do not use floating-point arithmetic for monetary values.
+
+Use integer minor currency units or fixed-precision decimal calculations with explicit rounding rules.
+
+Store monetary values consistently across Android and PHP/MySQL.
+
+Maintain clear distinctions between:
+
+- Cash flow.
+- Revenue.
+- Expenses.
+- Profit.
+- Receivables.
+- Payables.
+- Account balances.
+- Net worth.
+
+Provide simple user-friendly interfaces while maintaining accounting integrity internally.
+
+---
+
+## 35. Profit and loss reporting
+
+Calculate business profitability using appropriate accounting records.
+
+Include:
+
+- Gross sales.
+- Sales returns.
+- Discounts.
+- Net sales.
+- Cost of goods sold.
+- Gross profit.
+- Operating expenses.
+- Other income.
+- Other expenses.
+- Net profit.
+
+Support:
+
+- Daily reports.
+- Weekly reports.
+- Monthly reports.
+- Quarterly reports.
+- Annual reports.
+- Custom date range.
+
+Do not calculate profit simply as cash received minus cash paid.
+
+Distinguish cash-basis summaries from accrual-based profitability reports.
+
+Calculate cost of goods sold using the configured inventory costing method.
+
+---
+
+## 36. Reports and analytics
+
+### Personal finance reports
+
+- Monthly income report.
+- Monthly expense report.
+- Income versus expenses.
+- Savings trend.
+- Category-wise spending.
+- Biller-wise payment history.
+- Pending bills.
+- Overdue bills.
+- Upcoming bills.
+- Subscription expenses.
+- Loan outstanding report.
+- EMI schedule.
+- Credit card utilization.
+- Budget performance.
+- Net worth history.
+- Future cash flow forecast.
+
+### Business reports
+
+- Sales report.
+- Purchase report.
+- Customer ledger.
+- Supplier ledger.
+- Outstanding receivables.
+- Outstanding payables.
+- Credit aging report.
+- Daily collection report.
+- Expense report.
+- Cash book.
+- Bank book.
+- Stock summary.
+- Stock movement report.
+- Inventory valuation.
+- Product-wise profitability.
+- Customer-wise sales.
+- Supplier-wise purchases.
+- GST sales and purchase summaries.
+- Profit and loss.
+- Trial balance.
+- Balance sheet.
+- Cash flow statement.
+
+### Credit aging
+
+Group outstanding balances into:
+
+- Current.
+- 1–30 days overdue.
+- 31–60 days overdue.
+- 61–90 days overdue.
+- More than 90 days overdue.
+
+### Export formats
+
+- PDF.
+- Excel XLSX.
+- CSV.
+- Printable reports.
+
+Reports should include:
+
+- Profile or business details.
+- Report title.
+- Date range.
+- Summary totals.
+- Detailed transactions.
+- Page numbers.
+- Generated date.
+
+Allow users to share reports through installed Android applications.
+
+---
+
+# PART C – SHARED APPLICATION FEATURES
+
+## 37. Smart financial calendar
+
+Build a unified calendar for personal and business financial events.
+
+Display:
+
+- Income dates.
+- Bill due dates.
+- EMI due dates.
+- Insurance renewals.
+- Subscription renewals.
+- Customer payment due dates.
+- Supplier payment due dates.
+- Tax reminders.
+- Savings contributions.
+- Planned purchases.
+
+Support:
+
+- Day view.
+- Week view.
+- Month view.
+- Agenda view.
+- Profile filters.
+- Category filters.
+- Status filters.
+
+Allow opening and editing financial events directly from the calendar.
+
+---
+
+## 38. Receipt and document management
+
+Integrate document scanning capabilities.
+
+Allow users to:
+
+- Capture bills using the camera.
+- Import images.
+- Import PDF files.
+- Automatically detect document boundaries where supported.
+- Crop and rotate images.
+- Enhance readability.
+- Extract text using OCR.
+- Attach documents to transactions.
+- Attach receipts to expenses.
+- Attach payment proof.
+- Attach purchase invoices.
+
+Extract possible:
+
+- Merchant name.
+- Invoice number.
+- Invoice date.
+- Total amount.
+- GSTIN.
+- Tax amount.
+- Payment reference.
+
+Always allow user review before creating financial records from OCR results.
+
+Store attachments locally and synchronize them only when enabled.
+
+---
+
+## 39. Smart financial insights
+
+Build a rule-based financial insights engine that does not require paid AI APIs.
+
+Generate insights such as:
+
+- Your expenses are higher than last month.
+- Your upcoming bills exceed your available balance.
+- Three bills are due within seven days.
+- Your projected savings have decreased.
+- Your subscriptions cost a specified amount annually.
+- Your electricity expense has increased.
+- Your credit card utilization is high.
+- A loan installment will finish next month.
+- Your emergency fund covers a specified number of months.
+- Customer payments are overdue.
+- A product is below its minimum stock level.
+- Business expenses have increased compared with the previous period.
+
+Support:
+
+- Month-over-month comparisons.
+- Year-over-year comparisons.
+- Spending trend detection.
+- Unusual expense detection.
+- Duplicate transaction detection.
+- Recurring expense suggestions.
+- Cash flow risk alerts.
+
+Insights must be calculated from real financial data.
+
+Do not fabricate financial recommendations or guarantee future savings.
+
+---
+
+## 40. Global search
+
+Implement application-wide search.
+
+Allow searching:
+
+- Bills.
+- Billers.
+- Income.
+- Expenses.
+- Transactions.
+- Customers.
+- Suppliers.
+- Invoices.
+- Products.
+- Payments.
+- Notes.
+- Reference numbers.
+- Attachments.
+- OCR text.
+
+Provide:
+
+- Recent searches.
+- Search suggestions.
+- Category filters.
+- Date-range filters.
+- Amount filters.
+- Profile filters.
+
+Use indexed local database queries and Room FTS where appropriate.
+
+---
+
+## 41. Staff and role management
+
+Support multiple staff members for business workspaces.
+
+Default roles:
+
+### Owner
+
+Full business access.
+
+### Administrator
+
+Manage business operations and staff permissions.
+
+### Accountant
+
+Manage accounting, expenses, payments and reports.
+
+### Salesperson
+
+Manage customers, quotations and sales invoices.
+
+### Inventory manager
+
+Manage products, stock and purchases.
+
+### Viewer
+
+Read-only access to authorized modules.
+
+Support granular permissions:
+
+- View.
+- Create.
+- Edit.
+- Cancel.
+- Approve.
+- Export.
+- Manage settings.
+
+Enforce permissions on the backend, not only in the Android UI.
+
+Provide audit logs for staff activity.
+
+---
+
+## 42. Offline-first synchronization
+
+The application must remain functional without internet connectivity.
+
+Offline features:
+
+- Create and edit bills.
+- Record income.
+- Record expenses.
+- Record ledger entries.
+- Create invoices.
+- Record purchases.
+- Manage inventory.
+- Generate local reports.
+- View forecasts.
+- Receive local reminders.
+
+Use Room as the primary local data source.
+
+Implement an outbox-based synchronization architecture.
+
+Each synchronized entity should include:
+
+- Globally unique identifier.
+- Workspace ID.
+- Created timestamp.
+- Updated timestamp.
+- Server version.
+- Sync status.
+- Deleted timestamp where appropriate.
+- Device identifier.
+
+### Synchronization features
+
+- Automatic synchronization when connectivity returns.
+- Manual synchronization.
+- Incremental synchronization.
+- Batch upload and download.
+- Retry with exponential backoff.
+- Idempotency keys.
+- Duplicate prevention.
+- Conflict detection.
+- Conflict resolution.
+- Synchronization status screen.
+- Failed operation recovery.
+
+Do not use blind last-write-wins for financial records.
+
+For posted financial transactions, prefer immutable records, version checks and reversal entries.
+
+Handle simultaneous invoice creation, payment recording and stock updates from multiple devices.
+
+Flag inventory conflicts for reconciliation.
+
+---
+
+## 43. Multi-device and desktop support
+
+Design the backend APIs so that the same account can be accessed from:
+
+- Android application.
+- Future iOS application.
+- Future React.js web dashboard.
+- Desktop browser.
+
+Provide:
+
+- Device registration.
+- Active device list.
+- Last synchronization time.
+- Remote session revocation.
+- User permissions.
+- Business-level access controls.
+
+The initial deliverable is the native Android application and PHP/MySQL backend.
+
+Do not require a desktop application for the initial release.
+
+---
+
+## 44. Database architecture
+
+Create complete MySQL SQL scripts and equivalent Room entities.
+
+Suggested table groups:
+
+### Authentication and workspaces
+
+- users
+- user_sessions
+- refresh_tokens
+- devices
+- workspaces
+- workspace_members
+- roles
+- permissions
+- role_permissions
+- business_profiles
+- personal_profiles
+
+### Personal finance
+
+- financial_accounts
+- financial_categories
+- billers
+- recurring_rules
+- recurring_rule_versions
+- recurring_exceptions
+- bill_occurrences
+- bill_payments
+- income_sources
+- income_occurrences
+- income_receipts
+- expenses
+- financial_transactions
+- account_transfers
+- budgets
+- budget_categories
+- savings_goals
+- savings_contributions
+- loans
+- loan_installments
+- loan_prepayments
+- credit_cards
+- credit_card_statements
+- credit_card_transactions
+- subscriptions
+- forecast_scenarios
+- forecast_assumptions
+
+### Business management
+
+- parties
+- party_addresses
+- party_ledger_entries
+- party_credit_limits
+- products
+- product_categories
+- product_variants
+- units
+- warehouses
+- stock_movements
+- stock_batches
+- sales_invoices
+- sales_invoice_items
+- purchase_invoices
+- purchase_invoice_items
+- quotations
+- quotation_items
+- credit_notes
+- debit_notes
+- payments
+- payment_allocations
+- business_expenses
+- tax_rates
+- invoice_sequences
+- invoice_templates
+
+### Accounting
+
+- chart_of_accounts
+- journal_entries
+- journal_entry_lines
+- accounting_periods
+- reconciliation_records
+
+### Shared features
+
+- reminders
+- reminder_history
+- notification_preferences
+- attachments
+- tags
+- entity_tags
+- audit_logs
+- sync_outbox
+- sync_conflicts
+- sync_checkpoints
+- app_settings
+- backup_history
+- export_history
+
+Database requirements:
+
+- Foreign keys.
+- Composite indexes.
+- Workspace-level data isolation.
+- Unique constraints.
+- Transactional consistency.
+- Decimal precision.
+- Schema migrations.
+- Referential integrity.
+- Soft deletion for appropriate non-financial records.
+- Immutable posted financial records.
+- Idempotency constraints.
+
+Provide complete CREATE TABLE scripts, indexes, relationships, migrations and development seed data.
+
+Document the database using an ER diagram.
+
+---
+
+## 45. PHP REST API architecture
+
+Create versioned REST APIs under:
+
+/api/v1/
+
+Suggested endpoints:
+
+### Authentication
+
+- POST /auth/register
+- POST /auth/login
+- POST /auth/refresh
+- POST /auth/logout
+- POST /auth/forgot-password
+- POST /auth/reset-password
+- POST /auth/verify-otp
+- GET /auth/devices
+
+### Workspaces
+
+- GET /workspaces
+- POST /workspaces
+- GET /workspaces/{id}
+- PATCH /workspaces/{id}
+
+### Personal finance
+
+- GET /billers
+- POST /billers
+- PATCH /billers/{id}
+- GET /recurring-rules
+- POST /recurring-rules
+- PATCH /recurring-rules/{id}
+- GET /bills
+- POST /bills
+- POST /bills/{id}/payments
+- GET /income
+- POST /income
+- GET /expenses
+- POST /expenses
+- GET /accounts
+- POST /accounts
+- POST /transfers
+- GET /budgets
+- POST /budgets
+- GET /savings-goals
+- POST /savings-goals
+- GET /loans
+- POST /loans
+- GET /credit-cards
+- POST /credit-cards
+
+### Forecasting
+
+- GET /forecast/daily
+- GET /forecast/weekly
+- GET /forecast/monthly
+- GET /forecast/yearly
+- POST /forecast/simulate
+- GET /forecast/scenarios
+- POST /forecast/scenarios
+
+### Business management
+
+- GET /business/dashboard
+- GET /parties
+- POST /parties
+- GET /parties/{id}/ledger
+- POST /ledger/entries
+- GET /products
+- POST /products
+- GET /inventory
+- POST /inventory/adjustments
+- GET /sales-invoices
+- POST /sales-invoices
+- POST /sales-invoices/{id}/payments
+- POST /sales-invoices/{id}/cancel
+- GET /purchase-invoices
+- POST /purchase-invoices
+- GET /quotations
+- POST /quotations
+- GET /payments
+- POST /payments
+
+### Reports
+
+- GET /reports/income-expense
+- GET /reports/bill-summary
+- GET /reports/savings
+- GET /reports/customer-ledger
+- GET /reports/supplier-ledger
+- GET /reports/sales
+- GET /reports/purchases
+- GET /reports/inventory
+- GET /reports/profit-loss
+- GET /reports/cash-flow
+- GET /reports/trial-balance
+- GET /reports/balance-sheet
+- POST /reports/export
+
+### Synchronization
+
+- POST /sync/push
+- GET /sync/pull
+- GET /sync/status
+- POST /sync/resolve-conflict
+
+### Attachments
+
+- POST /attachments
+- GET /attachments/{id}
+- DELETE /attachments/{id}
+
+Implement pagination, filtering, sorting and validation.
+
+Use consistent API response structures.
+
+Include:
+
+- Success status.
+- Response data.
+- Error code.
+- Error message.
+- Validation errors.
+- Pagination metadata.
+- Request ID.
+
+Provide OpenAPI documentation and a Postman collection.
+
+---
+
+## 46. Project folder structure
+
+### Android project
+
+```text
+ApexMoney/
+├── app/
+├── core/
+│   ├── common/
+│   ├── designsystem/
+│   ├── database/
+│   ├── network/
+│   ├── security/
+│   ├── accounting/
+│   ├── forecasting/
+│   ├── recurrence/
+│   ├── synchronization/
+│   ├── notifications/
+│   ├── pdf/
+│   ├── export/
+│   └── utilities/
+├── feature/
+│   ├── authentication/
+│   ├── onboarding/
+│   ├── dashboard/
+│   ├── workspaces/
+│   ├── billers/
+│   ├── bills/
+│   ├── income/
+│   ├── expenses/
+│   ├── accounts/
+│   ├── forecast/
+│   ├── calendar/
+│   ├── budgets/
+│   ├── savings/
+│   ├── loans/
+│   ├── creditcards/
+│   ├── subscriptions/
+│   ├── customers/
+│   ├── suppliers/
+│   ├── ledger/
+│   ├── invoicing/
+│   ├── purchases/
+│   ├── inventory/
+│   ├── payments/
+│   ├── reports/
+│   ├── documents/
+│   ├── staff/
+│   ├── backup/
+│   └── settings/
+├── domain/
+├── data/
+└── gradle/
+```
+
+### PHP backend
+
+```text
+backend/
+├── public/
+│   ├── index.php
+│   └── .htaccess
+├── config/
+├── routes/
+├── controllers/
+├── services/
+│   ├── AccountingService.php
+│   ├── RecurrenceService.php
+│   ├── ForecastService.php
+│   ├── InvoiceService.php
+│   ├── InventoryService.php
+│   └── SyncService.php
+├── repositories/
+├── middleware/
+├── validators/
+├── helpers/
+├── cron/
+├── database/
+│   ├── migrations/
+│   ├── schema.sql
+│   └── seed.sql
+├── storage/
+├── tests/
+├── docs/
+├── composer.json
+└── .env.example
+```
+
+Keep financial calculation logic separate from UI, controllers and database access.
+
+---
+
+## 47. Security requirements
+
+Implement:
+
+- HTTPS.
+- JWT access tokens.
+- Rotating refresh tokens.
+- Secure password hashing.
+- Android Keystore-backed credential storage.
+- Biometric authentication.
+- App PIN.
+- Automatic application lock.
+- Server-side RBAC.
+- Workspace-level authorization.
+- Prepared SQL statements.
+- Input validation.
+- Rate limiting.
+- Secure file upload validation.
+- Private attachment storage.
+- Audit logging.
+- Session revocation.
+- Secure backup encryption.
+- Protection against SQL injection.
+- Protection against IDOR.
+- Protection against unauthorized workspace access.
+- Protection against duplicate financial operations.
+
+Do not store:
+
+- Plaintext passwords.
+- UPI PINs.
+- Full card security credentials.
+- Online banking passwords.
+- Hardcoded production secrets.
+
+Do not trust workspace IDs supplied by the client without verifying membership and permissions.
+
+Protect sensitive financial information from logs and analytics.
+
+---
+
+## 48. Backup and restore
+
+Provide:
+
+- Local manual backup.
+- Encrypted backup files.
+- Cloud backup.
+- Automatic backup scheduling.
+- Backup history.
+- Restore preview.
+- Backup validation.
+- Version compatibility.
+- Duplicate handling.
+- Attachment backup.
+- Export all personal data.
+
+Allow users to restore selected workspaces.
+
+Do not overwrite existing financial data without explicit confirmation and a safe reconciliation strategy.
+
+Support Google Drive or Android document providers as optional backup destinations.
+
+---
+
+## 49. UI/UX design
+
+Create a premium modern financial application using Material Design 3.
+
+Application name: ApexMoney.
+
+Tagline: Manage Money. Grow Business.
+
+### Color palette
+
+- Primary: #2563EB.
+- Secondary: #7C3AED.
+- Income: #16A34A.
+- Expense: #DC2626.
+- Pending: #F59E0B.
+- Dark background: #0B1120.
+- Dark surface: #111827.
+- Light background: #F8FAFC.
+
+Support:
+
+- Light mode.
+- Dark mode.
+- System theme.
+- Adaptive layouts.
+- Edge-to-edge UI.
+- Smooth animations.
+- Skeleton loaders.
+- Empty states.
+- Error states.
+- Accessible charts.
+- Large text support.
+- Screen reader labels.
+- Haptic feedback.
+
+### Personal workspace navigation
+
+- Home.
+- Bills.
+- Add.
+- Forecast.
+- More.
+
+### Business workspace navigation
+
+- Home.
+- Parties.
+- Add.
+- Billing.
+- More.
+
+Use a prominent central quick-add action.
+
+Provide a workspace switcher in the top app bar.
+
+Avoid cluttering the dashboard with every available feature.
+
+Allow users to customize dashboard cards and quick actions.
+
+---
+
+## 50. Required application screens
+
+### General
+
+1. Splash screen.
+2. Onboarding.
+3. Login.
+4. Registration.
+5. Workspace selection.
+6. Profile creation.
+7. Profile switcher.
+8. Notifications.
+9. Global search.
+10. Settings.
+
+### Personal finance
+
+11. Personal dashboard.
+12. Billers list.
+13. Add/edit biller.
+14. Recurrence configuration.
+15. Bills list.
+16. Bill details.
+17. Bill payment.
+18. Income list.
+19. Add/edit income.
+20. Expense list.
+21. Add/edit expense.
+22. Financial accounts.
+23. Account statement.
+24. Transfer money.
+25. Monthly planner.
+26. Daily forecast.
+27. Weekly forecast.
+28. Monthly forecast.
+29. Annual forecast.
+30. Financial calendar.
+31. What-if simulator.
+32. Budget dashboard.
+33. Savings goals.
+34. Loan management.
+35. EMI schedule.
+36. Credit card management.
+37. Subscription management.
+38. Personal financial reports.
+
+### Business management
+
+39. Business dashboard.
+40. Business profile.
+41. Customers.
+42. Suppliers.
+43. Party details.
+44. Customer ledger.
+45. Supplier ledger.
+46. Add ledger transaction.
+47. Payment collection.
+48. Payment reminder.
+49. Invoice list.
+50. Create invoice.
+51. Invoice preview.
+52. Invoice template selection.
+53. Quotations.
+54. Purchases.
+55. Products.
+56. Add/edit product.
+57. Inventory dashboard.
+58. Stock movement.
+59. Low-stock report.
+60. Barcode scanner.
+61. Business expenses.
+62. Business forecast.
+63. Profit and loss.
+64. Business reports.
+65. Staff management.
+66. Role permissions.
+
+### Shared
+
+67. Receipt scanner.
+68. Attachment viewer.
+69. PDF viewer.
+70. Backup and restore.
+71. Synchronization status.
+72. Conflict resolution.
+73. Security settings.
+74. Language settings.
+75. Audit history.
+76. Help and support.
+77. Privacy policy.
+78. About application.
+
+---
+
+## 51. Localization
+
+Support English and Hindi initially.
+
+Prepare localization resources for:
+
+- Marathi.
+- Gujarati.
+- Tamil.
+- Telugu.
+- Kannada.
+- Malayalam.
+- Bengali.
+- Punjabi.
+
+Support:
+
+- Indian currency formatting.
+- Lakhs and crores.
+- Indian financial year.
+- Regional date formats.
+- Localized invoice labels.
+- Localized payment reminders.
+- Localized PDF fonts.
+
+Do not hardcode UI strings.
+
+---
+
+## 52. Performance and reliability
+
+Ensure:
+
+- Fast application startup.
+- Efficient database queries.
+- Lazy loading of transaction lists.
+- Pagination for large datasets.
+- Background PDF generation.
+- Background Excel export.
+- Efficient forecast recalculation.
+- Memory-safe image processing.
+- Efficient synchronization.
+- Minimal battery usage.
+- Reliable offline functionality.
+
+Support businesses with thousands of customers, products and invoices.
+
+Benchmark performance with large synthetic datasets.
+
+Handle Android process death and interrupted financial operations safely.
+
+---
+
+## 53. Testing requirements
+
+Implement unit, integration and UI tests.
+
+Critical test scenarios:
+
+### Recurrence
+
+- Monthly bills on the 31st.
+- February and leap years.
+- Quarterly bills.
+- Annual renewals.
+- Paused recurring schedules.
+- Skipped occurrences.
+- Changed future bill amounts.
+- Duplicate occurrence prevention.
+
+### Forecasting
+
+- Multiple income sources.
+- Delayed salary.
+- Future one-time bills.
+- Partial bill payments.
+- Overdue bills.
+- Negative projected balances.
+- Monthly balance rollover.
+- EMI completion.
+- Savings transfers.
+- Credit card repayments.
+- Expected versus actual amounts.
+
+### Accounting
+
+- Balanced journal entries.
+- Customer credit.
+- Partial payments.
+- Advance payments.
+- Invoice cancellation.
+- Purchase returns.
+- Refunds.
+- Account transfers.
+- Cost of goods sold.
+- Profit calculation.
+- Rounding differences.
+
+### Synchronization
+
+- Offline record creation.
+- Duplicate API requests.
+- Interrupted synchronization.
+- Conflicting edits.
+- Simultaneous invoice creation.
+- Multiple device stock updates.
+- Deleted or reversed records.
+- Unauthorized workspace access.
+
+### Security
+
+- Expired tokens.
+- Revoked sessions.
+- Unauthorized staff access.
+- Invalid file uploads.
+- SQL injection attempts.
+- Cross-workspace data access.
+- Backup restoration failures.
+
+Do not mark a feature complete unless its core functionality is implemented and tested.
+
+---
+
+## 54. Implementation roadmap
+
+### Phase 1 – Application foundation
+
+- Native Android project.
+- Design system.
+- Room database.
+- Authentication.
+- Workspace management.
+- Navigation.
+- Settings.
+
+### Phase 2 – Personal finance MVP
+
+- Financial accounts.
+- Income.
+- Expenses.
+- Biller management.
+- Recurring bills.
+- One-time bills.
+- Bill payments.
+- Personal dashboard.
+- Local reminders.
+
+### Phase 3 – Forecasting and financial planning
+
+- Recurrence engine.
+- Daily forecast.
+- Weekly forecast.
+- Monthly forecast.
+- Annual forecast.
+- Financial calendar.
+- Budget management.
+- Savings goals.
+- What-if simulator.
+
+### Phase 4 – Debt management
+
+- Loan management.
+- EMI schedules.
+- Credit cards.
+- Subscription management.
+- Advanced personal reports.
+
+### Phase 5 – Digital business ledger
+
+- Business profiles.
+- Customers.
+- Suppliers.
+- You Gave and You Got.
+- Ledger statements.
+- Payments.
+- Outstanding balances.
+- Payment reminders.
+- UPI QR codes.
+
+### Phase 6 – Billing and inventory
+
+- GST and non-GST invoicing.
+- Invoice templates.
+- Quotations.
+- Purchases.
+- Products.
+- Stock management.
+- Barcode scanning.
+- Low-stock alerts.
+
+### Phase 7 – Accounting and business reports
+
+- Double-entry accounting.
+- Chart of accounts.
+- Profit and loss.
+- Trial balance.
+- Balance sheet.
+- Cash flow.
+- Business forecasting.
+- PDF and Excel reports.
+
+The accounting foundation must be designed and integrated from the beginning, even if advanced accounting screens are delivered in this phase.
+
+### Phase 8 – Backend and synchronization
+
+- PHP REST APIs.
+- MySQL schema.
+- Authentication.
+- Synchronization.
+- Multi-device support.
+- Staff permissions.
+- Cloud backup.
+- Remote notifications.
+
+Define synchronization contracts and globally unique identifiers from Phase 1 to avoid architectural rework.
+
+### Phase 9 – Advanced functionality
+
+- Receipt scanning.
+- OCR.
+- Smart financial insights.
+- Regional languages.
+- Advanced inventory.
+- Automated communication integrations.
+- Performance optimization.
+
+### Phase 10 – Production release
+
+- Security review.
+- Financial calculation audit.
+- Automated testing.
+- Release signing.
+- Android App Bundle.
+- Adaptive application icon.
+- Splash screen.
+- Privacy policy.
+- Play Store Data Safety documentation.
+- Deployment documentation.
+
+---
+
+## 55. Development agent instructions
+
+Before writing code:
+
+1. Review the entire specification.
+2. Inspect the existing repository if available.
+3. Identify compatible stable dependency versions.
+4. Design the financial calculation engine.
+5. Design the recurrence engine.
+6. Design the accounting model.
+7. Create the database ER diagram.
+8. Define the synchronization strategy.
+9. Establish implementation phases and acceptance criteria.
+
+During implementation:
+
+- Generate complete working source files.
+- Do not use pseudocode for core functionality.
+- Do not use fake financial calculations.
+- Do not hardcode dashboard totals.
+- Do not simulate synchronization.
+- Do not leave completed modules with placeholder buttons.
+- Do not introduce unnecessary paid services.
+- Use reusable components.
+- Use consistent naming conventions.
+- Build and test after every implementation phase.
+- Resolve compilation errors before proceeding.
+- Maintain financial data integrity.
+- Document known limitations.
+- Preserve existing working functionality.
+
+Maintain these documentation files:
+
+- README.md
+- ARCHITECTURE.md
+- DATABASE_SCHEMA.md
+- ACCOUNTING_RULES.md
+- FORECAST_ENGINE.md
+- RECURRENCE_ENGINE.md
+- API_DOCUMENTATION.md
+- SYNC_STRATEGY.md
+- IMPLEMENTATION_PLAN.md
+- PROGRESS.md
+- TESTING.md
+- SECURITY.md
+- DEPLOYMENT.md
+- RELEASE_CHECKLIST.md
+
+For each phase, report:
+
+- Files created.
+- Files modified.
+- Features implemented.
+- Database changes.
+- API changes.
+- Tests executed.
+- Build status.
+- Known issues.
+- Remaining tasks.
+
+The final deliverable must be a complete, buildable native Android application and PHP/MySQL backend with functional financial management, forecasting, digital ledger, billing and inventory capabilities.
+
+Start with the architecture, database design, financial calculation rules, recurrence engine and implementation roadmap. Then implement the application phase by phase.
